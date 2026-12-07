@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.18)
+project(pifadv CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_library(pifadv SHARED src/main.cpp)
+target_include_directories(pifadv PRIVATE src)
+target_compile_options(pifadv PRIVATE -Wall -O2 -fvisibility=hidden)
+target_link_libraries(pifadv log -Wl,--strip-all)
